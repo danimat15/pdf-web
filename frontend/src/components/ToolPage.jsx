@@ -4,14 +4,18 @@ import { pdfTools } from '../mockData';
 import { Upload, FileText, Download, ArrowLeft, Loader2, CheckCircle2, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
+import * as api from '../services/api';
 
 const ToolPage = () => {
   const { toolId } = useParams();
   const navigate = useNavigate();
   const tool = pdfTools.find(t => t.id === toolId);
   const [files, setFiles] = useState([]);
+  const [uploadedFiles, setUploadedFiles] = useState([]);
   const [processing, setProcessing] = useState(false);
   const [processed, setProcessed] = useState(false);
+  const [resultFile, setResultFile] = useState(null);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const { toast } = useToast();
 
   if (!tool) {
