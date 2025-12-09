@@ -71,6 +71,12 @@ async def get_status_checks():
     
     return status_checks
 
+# Include sub-routers
+api_router.include_router(upload.router, tags=["Upload"])
+api_router.include_router(pdf_tools.router, prefix="/tools", tags=["PDF Tools"])
+api_router.include_router(download.router, tags=["Download"])
+api_router.include_router(auth.router, prefix="/auth", tags=["Authentication"])
+
 # Include the router in the main app
 app.include_router(api_router)
 
