@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { pdfTools } from '../mockData';
 import { Upload, FileText, Download, ArrowLeft, Loader2, CheckCircle2, X } from 'lucide-react';
 import { Button } from './ui/button';
-import { toast } from './ui/use-toast';
+import { useToast } from '../hooks/use-toast';
 
 const ToolPage = () => {
   const { toolId } = useParams();
@@ -12,6 +12,7 @@ const ToolPage = () => {
   const [files, setFiles] = useState([]);
   const [processing, setProcessing] = useState(false);
   const [processed, setProcessed] = useState(false);
+  const { toast } = useToast();
 
   if (!tool) {
     return (
