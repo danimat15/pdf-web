@@ -6,7 +6,9 @@ const Home = () => {
   return (
     <div>
       <Hero />
-      <ToolsGrid />
+      <div id="tools-section">
+        <ToolsGrid />
+      </div>
     </div>
   );
 };

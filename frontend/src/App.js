@@ -5,6 +5,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import ToolPage from './components/ToolPage';
+import SignIn from './pages/SignIn';
+import SignUp from './pages/SignUp';
 import { Toaster } from './components/ui/toaster';
 
 function App() {
@@ -15,6 +17,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/tool/:toolId" element={<ToolPage />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
         </Routes>
         <Footer />
         <Toaster />
