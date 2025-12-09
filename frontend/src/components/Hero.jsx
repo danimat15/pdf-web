@@ -1,30 +1,14 @@
 import React from 'react';
-import { Sparkles, Star } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import ShootingStars from './ShootingStars';
+import StarryBackground from './StarryBackground';
 
 const Hero = () => {
   return (
     <div className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-      {/* Animated Stars Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(50)].map((_, i) => (
-          <Star
-            key={i}
-            className="absolute text-purple-400/20 animate-pulse"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              width: `${Math.random() * 10 + 5}px`,
-              height: `${Math.random() * 10 + 5}px`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${Math.random() * 3 + 2}s`
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Gradient Orbs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-purple-600/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-600/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+      {/* Background Effects */}
+      <StarryBackground />
+      <ShootingStars />
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
