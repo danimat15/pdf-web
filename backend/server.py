@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import sys
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
@@ -10,6 +11,10 @@ from typing import List
 import uuid
 from datetime import datetime, timezone
 
+# Add routes to path
+sys.path.insert(0, str(Path(__file__).parent))
+
+from routes import upload, pdf_tools, download, auth
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
